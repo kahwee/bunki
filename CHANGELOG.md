@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.22.0 (unreleased candidate)
+## 0.22.1 (unreleased)
+
+- Upgrade Marked to 18.4.0 and PostCSS to 8.5.34. Use Marked's typed synchronous parser and remove unused token metadata.
+- Build and test with Bun 1.4.5, including its network security fixes. Supported Bun versions still start at 1.4.4.
+
+## 0.22.0
 
 - Rebuild disposable caches with malformed file tables instead of failing during change detection.
 - Reject zero, negative, fractional, and unsafe page numbers in pagination helpers; retain empty results for positive pages past the end.

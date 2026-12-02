@@ -52,7 +52,7 @@ Use workflow concurrency to cancel superseded check runs where appropriate. Depl
 
 ## Bun tooling
 
-Bun 1.4.4 provides native formatting and type checking. CI runs
+Bun 1.4.5 provides native formatting and type checking. CI runs
 `bun run format:check` and `bun run typecheck`; Biome is no longer installed.
 Semantic lint rules previously supplied by Biome are not part of Bun formatting.
 Retain tests, declaration generation, package validation, and audit gates.
