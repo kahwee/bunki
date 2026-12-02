@@ -117,13 +117,12 @@ function transformImagePath(relativePath: string, config: CDNConfig): string | n
 
 /**
  * Creates an isolated Marked instance with custom configuration.
- * V17 best practice: Use instance-scoped configuration to avoid global mutations.
  * @param cdnConfig - Optional CDN configuration for image URL transformation
  * @returns Configured Marked instance
  */
-export function createMarked(cdnConfig?: CDNConfig): Marked {
+export function createMarked(cdnConfig?: CDNConfig): Marked<string, string> {
   // Create isolated Marked instance with syntax highlighting extension
-  const marked = new Marked(
+  const marked = new Marked<string, string>(
     markedHighlight({
       emptyLangClass: "hljs",
       langPrefix: "hljs language-",
@@ -151,18 +150,12 @@ export function createMarked(cdnConfig?: CDNConfig): Marked {
     }),
   );
 
-  // V17 best practice: Apply all extensions immediately after instance creation
   // walkTokens processes each token for custom transformations (synchronous)
   // hooks provide lifecycle methods for pre/post processing
   marked.use({
     walkTokens(token) {
       if (token.type === "link") {
         token.href = token.href || "";
-        const linkToken = token as {
-          href?: string;
-          isExternalLink?: boolean;
-          isYouTubeLink?: boolean;
-        };
 
         // Convert relative markdown links to absolute URLs
         // Matches: ../2015/slug.md or ../2015/slug/ or ../2015/slug or ../../2015/slug.md
@@ -182,20 +175,6 @@ export function createMarked(cdnConfig?: CDNConfig): Marked {
         if (sameDirMatch && cdnConfig?.postYear) {
           const [, slug, anchor = ""] = sameDirMatch;
           token.href = `/${cdnConfig.postYear}/${slug}/${anchor}`;
-        }
-
-        const isExternal =
-          token.href &&
-          (token.href.startsWith("http://") ||
-            token.href.startsWith("https://") ||
-            token.href.startsWith("//"));
-
-        if (isExternal) {
-          linkToken.isExternalLink = true;
-
-          if (token.href.includes("youtube.com/watch") || token.href.includes("youtu.be/")) {
-            linkToken.isYouTubeLink = true;
-          }
         }
       }
 
@@ -219,9 +198,6 @@ export function createMarked(cdnConfig?: CDNConfig): Marked {
       }
     },
     hooks: {
-      preprocess(markdown) {
-        return markdown;
-      },
       postprocess(html) {
         // Rewrite ./_assets/ paths that survived inside raw HTML blocks
         // (e.g. images inside <p style="..."> or <video src="...">)
@@ -293,7 +269,7 @@ export function convertMarkdownToHtml(markdownContent: string, cdnConfig?: CDNCo
   const marked = createMarked(cdnConfig);
 
   // Use async: false for explicit type safety (we don't have async walkTokens)
-  const html = marked.parse(markdownContent, { async: false }) as string;
+  const html = marked.parse(markdownContent, { async: false });
 
   let sanitized = sanitizeHtml(html, {
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com"],

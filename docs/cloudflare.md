@@ -8,7 +8,7 @@ A Bunki site does not need a Worker script just to serve HTML, CSS, feeds, and i
 
 Use Bun for installing packages, formatting, type checking, tests, and static site
 generation. Pin the build environment to the version in `.bun-version`; this
-repository currently uses Bun 1.4.4. On Workers Builds, set `BUN_VERSION=1.4.4`
+repository currently uses Bun 1.4.5. On Workers Builds, set `BUN_VERSION=1.4.5`
 explicitly so the build does not depend on Cloudflare's default version.
 See [build image version overrides](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/#overriding-default-versions).
 
