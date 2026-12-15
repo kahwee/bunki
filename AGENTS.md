@@ -1,12 +1,21 @@
 # Bunki
 
-Bunki is a TypeScript static site generator built with Bun. Use Bun 1.4.4+ for dependency installation, development, builds, and tests.
+Bunki is a TypeScript static site generator. Use the Bun version pinned in
+`package.json` and install with `bun install --frozen-lockfile`.
 
-## Working here
+## Development and checks
 
-Use your judgment on implementation and verification. Follow nearby code and the repository's tooling; prefer Bun APIs where practical. Keep changes focused and update documentation when user-facing behavior changes.
-
-`package.json` defines the commands. Run `bun run check` for the full local gate: formatting, type checking, and tests run in parallel before package artifacts are built. Use `bun test <path>` for focused tests and `bun run test:coverage` for coverage. `build:artifacts` does not validate source; run it only after successful source checks. Report any failures or checks you couldn't run.
+- Read the relevant implementation and tests before changing behavior. Update
+  the user guide when a command, option or output changes.
+- For docs, verify links and examples. For code, start with `bun test <path>`
+  and run `bun run check` before shipping. It checks formatting, types and tests
+  before building artifacts. Use `bun run test:coverage` for coverage.
+- Run `bun run build:artifacts` only after source checks pass.
+- [Cloudflare deployment](docs/cloudflare.md) describes how a consuming site
+  deploys generated files with `cf`. Keep site credentials and deployment
+  configuration in that site’s project.
+- Follow the protected branch workflow. Open a pull request and wait for the
+  required build check before merging to `main`.
 
 ## Where to look
 
@@ -14,8 +23,6 @@ Use your judgment on implementation and verification. Follow nearby code and the
 - `src/config.ts` owns configuration; `src/parser.ts` and `src/utils/markdown/` handle content parsing.
 - `src/generators/` produces site output; `templates/` contains Nunjucks templates and styles.
 - `test/` and `fixtures/` cover behavior; `README.md` covers quick start, `docs/reference.md` explains behavior, and `CONTRIBUTING.md` covers development.
-
-Read the relevant implementation before changing behavior or documenting it.
 
 ## Behaviors to preserve
 
