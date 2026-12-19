@@ -1,7 +1,7 @@
 {
   "name": "bunki",
   "version": "0.22.1",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "description": "Your words, on your own site. A Bun-powered static site generator for Markdown blogs, notes, and documentation.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -52,24 +52,24 @@
   "dependencies": {
     "commander": "^15.1.0",
     "gray-matter": "^4.0.3",
-    "highlight.js": "^11.12.0",
-    "marked": "^18.4.0",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.2",
     "marked-alert": "^2.1.2",
     "marked-highlight": "^2.2.4",
     "nunjucks": "^3.2.4",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
-    "sanitize-html": "^2.18.2",
-    "serialize-javascript": "7.1.4",
+    "sanitize-html": "^2.19.0",
+    "serialize-javascript": "7.1.5",
     "slugify": "^1.6.9"
   },
   "devDependencies": {
-    "@types/nunjucks": "^3.2.6",
+    "@types/nunjucks": "^3.2.7",
     "@types/sanitize-html": "^2.16.2",
     "@types/serialize-javascript": "5.0.4",
-    "bun-types": "^1.4.5",
+    "bun-types": "^1.5.0",
     "husky": "^9.1.7",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "files": [
     "dist",
