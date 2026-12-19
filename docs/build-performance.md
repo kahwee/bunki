@@ -1,6 +1,6 @@
 # Build performance
 
-The artifact build runs its existing tools under Bun 1.4.4. This changes the build
+The artifact build runs its existing tools under Bun 1.5.0. This changes the build
 host, while preserving the package's exports and output formats. Tests and
 coverage retain their existing runtime; source checks still finish before builds.
 
