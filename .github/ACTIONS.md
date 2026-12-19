@@ -36,7 +36,7 @@ and release-proposal references use immutable commit pins with version comments.
 | [coverallsapp/github-action](https://github.com/coverallsapp/github-action)     | `v2.3.8`       | `8d6379e14d29928660c4ba802d8e85393440b329` |
 | [oven-sh/setup-bun](https://github.com/oven-sh/setup-bun)                       | `v2.2.0`       | `0c5077e51419868618aeaa5fe8019c62421857d6` |
 | [romeovs/lcov-reporter-action](https://github.com/romeovs/lcov-reporter-action) | `v0.4.0`       | `87a815f34ec27a5826abba44ce09bbc688da58fd` |
-| [softprops/action-gh-release](https://github.com/softprops/action-gh-release)   | `v3.0.5`       | `88b783939ccdbabad21b9a37510aed7fad5f2e60` |
+| [softprops/action-gh-release](https://github.com/softprops/action-gh-release)   | `v3.0.6`       | `76df9a0d4636bcedaa4271df5a97749b18adabf5` |
 
 ## Greenkeeping
 
