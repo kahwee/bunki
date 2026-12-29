@@ -60,7 +60,7 @@
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
     "sanitize-html": "^2.19.0",
-    "serialize-javascript": "7.1.5",
+    "serialize-javascript": "7.1.6",
     "slugify": "^1.6.9"
   },
   "devDependencies": {
